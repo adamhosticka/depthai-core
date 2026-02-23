@@ -98,5 +98,8 @@ void bind_buffer(pybind11::module& m, void* pCallstack) {
         .def("setTimestamp", &Buffer::setTimestamp, DOC(dai, Buffer, setTimestamp))
         .def("setTimestampDevice", &Buffer::setTimestampDevice, DOC(dai, Buffer, setTimestampDevice))
         .def("setSequenceNum", &Buffer::setSequenceNum, DOC(dai, Buffer, setSequenceNum))
+        .def("getDeviceId", &Buffer::getDeviceId, DOC(dai, Buffer, getDeviceId))
+        .def("setDeviceId", &Buffer::setDeviceId, DOC(dai, Buffer, setDeviceId))
+        .def_property("device_id", &Buffer::getDeviceId, &Buffer::setDeviceId)
         .def("getVisualizationMessage", &Buffer::getVisualizationMessage, DOC(dai, Buffer, getVisualizationMessage));
 }
